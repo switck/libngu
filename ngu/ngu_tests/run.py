@@ -8,6 +8,7 @@ for n in list(sys.modules.keys()):
 sys.path.insert(0, '')
 
 import ngu_tests.test_aes_gen
+import ngu_tests.test_chacha20poly1305
 import ngu_tests.test_hash
 import ngu_tests.test_hmac
 import ngu_tests.test_random

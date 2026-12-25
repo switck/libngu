@@ -41,6 +41,11 @@ CIFRA_CFLAGS = $(CFLAGS) -DFULL_FAT_ASSERT -I$(NGU_TOP_DIR)/libs/cifra/src \
 					-I$(NGU_TOP_DIR)/libs/cifra/src/ext
 CIFRA_PARTS = hmac.o sha1.o sha3.o sha256.o sha512.o pbkdf2.o chash.o blockwise.o drbg.o \
 				aes.o modes.o
+ifeq ($(NGU_INCL_CHACHA20POLY1305),1)
+MY_FILES += chacha20poly1305.c
+CFLAGS_USERMOD += -DNGU_INCL_CHACHA20POLY1305=1
+CIFRA_PARTS += chacha20.o poly1305.o chacha20poly1305.o
+endif
 CIFRA_OBJS = $(addprefix $(CIFRA_SRC)/, $(CIFRA_PARTS))
 
 # Because this isn't a single C file, we can't add it to SRC_USERMOD, since

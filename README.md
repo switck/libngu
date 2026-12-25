@@ -15,6 +15,11 @@ Name is "Number Go Up" ... because need that.
 - otherwise use [cifra](https://github.com/ctz/cifra)
 - generic EC, certificates stuff, disabled if no mbedtls
 - AES submodule disabled if you have mbedtls, because ucryptolib is same
+- Cifra builds can enable `ngu.chacha20poly1305` with `NGU_INCL_CHACHA20POLY1305=1`
+  (enabled in the Unix test build). Use a unique 12-byte nonce per 32-byte key.
+  `encrypt(key, nonce, plaintext[, aad])` appends a 16-byte tag.
+  `decrypt(key, nonce, sealed[, aad])` returns the plaintext or `None` on
+  authentication failure. Associated data defaults to empty bytes.
 - libwally-core used for testing only
 
 ## Notes

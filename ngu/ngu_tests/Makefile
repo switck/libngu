@@ -6,6 +6,7 @@ test tests: hash-drbg-cavp gates
 	test x$(VIRTUAL_ENV) != x		# need virtualenv
 	$(PY) test_aes.py
 	$(MPY) test_aes_gen.py
+	$(MPY) test_chacha20poly1305.py
 	$(PY) test_hdnode.py
 	$(MPY) test_hdnode.py
 	$(MPY) test_hdnode_gen.py

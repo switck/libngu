@@ -6,6 +6,7 @@ COPT +=
 #USER_C_MODULES += $(realpath ..)
 
 PROG = ngu-micropython
+NGU_INCL_CHACHA20POLY1305 ?= 1
 
 MICROPY_SSL_AXTLS = 0
 MICROPY_SSL_MBEDTLS = 1

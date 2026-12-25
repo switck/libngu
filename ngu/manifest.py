@@ -14,6 +14,7 @@ if not int(os.environ.get('EXCLUDE_NGU_TESTS', 0)):
         "ngu_tests/test_bip32.py",
         "ngu_tests/test_bip39.py",
         "ngu_tests/test_cert.py",
+        "ngu_tests/test_chacha20poly1305.py",
         "ngu_tests/test_codecs_gen.py",
         "ngu_tests/test_ec.py",
         "ngu_tests/test_ec_gen.py",

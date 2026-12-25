@@ -26,6 +26,9 @@ extern const mp_obj_module_t mp_module_cert;
 #if NGU_INCL_AES
 extern const mp_obj_module_t mp_module_aes;
 #endif
+#if NGU_INCL_CHACHA20POLY1305
+extern const mp_obj_module_t mp_module_chacha20poly1305;
+#endif
 
 STATIC const mp_rom_map_elem_t mp_module_ngu_globals_table[] = {
     { MP_ROM_QSTR(MP_QSTR___name__), MP_ROM_QSTR(MP_QSTR_ngu) },
@@ -45,6 +48,9 @@ STATIC const mp_rom_map_elem_t mp_module_ngu_globals_table[] = {
 #endif
 #if NGU_INCL_AES
     { MP_ROM_QSTR(MP_QSTR_aes), MP_ROM_PTR(&mp_module_aes) },
+#endif
+#if NGU_INCL_CHACHA20POLY1305
+    { MP_ROM_QSTR(MP_QSTR_chacha20poly1305), MP_ROM_PTR(&mp_module_chacha20poly1305) },
 #endif
 };
 

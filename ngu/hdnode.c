@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "my_assert.h"
+#include "cifra/ext/handy.h"
 
 #include "sec_shared.h"
 #include "libbase58.h"
@@ -209,7 +210,7 @@ STATIC MP_DEFINE_CONST_FUN_OBJ_1(s_hdnode_copy_obj, s_hdnode_copy);
 STATIC mp_obj_t s_hdnode_blank(mp_obj_t self_in) {
     mp_obj_hdnode_t *self = MP_OBJ_TO_PTR(self_in);
 
-    memset(self, 0, sizeof(mp_obj_hdnode_t));
+    mem_clean(self, sizeof(mp_obj_hdnode_t));
     self->base.type = &s_hdnode_type;
     self->depth = -1;          // mark invalid
     

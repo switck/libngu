@@ -105,6 +105,13 @@ assert kpt.privkey() != kp.privkey()
 assert kpt.pubkey().to_bytes() != kp.pubkey().to_bytes()
 assert kpt.xonly_pubkey().to_bytes() != kp.xonly_pubkey().to_bytes()
 
+# Blanking both original and tweaked keypairs is idempotent.
+for key in (kp, kpt):
+    key.blank()
+    assert key.privkey() == bytes(32)
+    key.blank()
+    assert key.privkey() == bytes(32)
+
 secret = b'w\xdary\x19bs,\x05\xd4E\xeb\xf3\x0c2\xf2\x7f,\x81\xce\x8d[\xf9ONq\xf70C\x1d\xbfZ'
 tweak = b'\xb8\xd5z\xaf\xd8\x1a\xe7\x9dtN\xfa\x86V\x83\xa0\xc7\xde\xa2\xd95T\x1bLC\xc0GC\xc6J\x8b\xcf\xd5'
 target_tweaked_xonly_pub = b'lT\xe8\x84`\xbe0\x97c\x89\xc3\x90\xfa\xdeR!\xada\xe4\x18\xe4\x81\x8cL\xa7\n\xa3\x04|\x0eCK'

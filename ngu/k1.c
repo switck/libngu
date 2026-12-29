@@ -486,7 +486,7 @@ STATIC MP_DEFINE_CONST_FUN_OBJ_3(s_sign_schnorr_obj, s_sign_schnorr);
 STATIC mp_obj_t s_keypair_make_new(const mp_obj_type_t *type, size_t n_args, size_t n_kw, const mp_obj_t *args) {
     mp_arg_check_num(n_args, n_kw, 0, 1, false);
 
-    mp_obj_keypair_t *o = m_new_obj(mp_obj_keypair_t);
+    mp_obj_keypair_t *o = m_new_obj_with_finaliser(mp_obj_keypair_t);
     o->base.type = type;
 
     sec_setup_ctx();
@@ -522,6 +522,13 @@ STATIC mp_obj_t s_keypair_make_new(const mp_obj_type_t *type, size_t n_args, siz
 
 
 // keypair METHODS
+
+STATIC mp_obj_t s_keypair_blank(mp_obj_t self_in) {
+    mp_obj_keypair_t *self = MP_OBJ_TO_PTR(self_in);
+    mem_clean(&self->keypair, sizeof(self->keypair));
+    return mp_const_none;
+}
+STATIC MP_DEFINE_CONST_FUN_OBJ_1(s_keypair_blank_obj, s_keypair_blank);
 
 STATIC mp_obj_t s_keypair_privkey(mp_obj_t self_in) {
     mp_obj_keypair_t *self = MP_OBJ_TO_PTR(self_in);
@@ -579,7 +586,7 @@ STATIC mp_obj_t s_keypair_xonly_tweak_add(mp_obj_t self_in, mp_obj_t tweak32_in)
     }
     mp_obj_keypair_t *self = MP_OBJ_TO_PTR(self_in);
     //  create new tweaked object rather than updating self
-    mp_obj_keypair_t *rv = m_new_obj(mp_obj_keypair_t);
+    mp_obj_keypair_t *rv = m_new_obj_with_finaliser(mp_obj_keypair_t);
     rv->base.type = &s_keypair_type;
 
     sec_setup_ctx();
@@ -898,7 +905,7 @@ STATIC mp_obj_t s_musig_nonce_gen(size_t n_args, const mp_obj_t *pos_args, mp_ma
 
 	// new nonce produced by this function
 	// musig secnonce
-	mp_obj_musig_secnonce_t *sn = m_new_obj(mp_obj_musig_secnonce_t);
+	mp_obj_musig_secnonce_t *sn = m_new_obj_with_finaliser(mp_obj_musig_secnonce_t);
 	sn->base.type = &s_musig_secnonce_type;
 	// musig pubnonce
 	mp_obj_musig_pubnonce_t *pn = m_new_obj(mp_obj_musig_pubnonce_t);
@@ -1323,6 +1330,7 @@ STATIC const mp_obj_type_t s_musig_aggnonce_type = {
 
 STATIC const mp_rom_map_elem_t s_musig_secnonce_locals_dict_table[] = {
     { MP_ROM_QSTR(MP_QSTR_clear), MP_ROM_PTR(&s_secnonce_clear_obj) },
+    { MP_ROM_QSTR(MP_QSTR___del__), MP_ROM_PTR(&s_secnonce_clear_obj) },
 };
 STATIC MP_DEFINE_CONST_DICT(s_musig_secnonce_locals_dict, s_musig_secnonce_locals_dict_table);
 
@@ -1335,6 +1343,8 @@ STATIC const mp_obj_type_t s_musig_secnonce_type = {
 
 // privkeys and what you can do with them
 STATIC const mp_rom_map_elem_t s_keypair_locals_dict_table[] = {
+    { MP_ROM_QSTR(MP_QSTR_blank), MP_ROM_PTR(&s_keypair_blank_obj) },
+    { MP_ROM_QSTR(MP_QSTR___del__), MP_ROM_PTR(&s_keypair_blank_obj) },
     { MP_ROM_QSTR(MP_QSTR_privkey), MP_ROM_PTR(&s_keypair_privkey_obj) },
     { MP_ROM_QSTR(MP_QSTR_pubkey), MP_ROM_PTR(&s_keypair_pubkey_obj) },
     { MP_ROM_QSTR(MP_QSTR_xonly_pubkey), MP_ROM_PTR(&s_keypair_xonly_pubkey_obj) },
